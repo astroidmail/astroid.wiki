@@ -13,7 +13,7 @@ This should point to your [notmuch] configuration file path.
 	{
 		"astroid": {
 			"notmuch_config": "\/home\/alice\/.notmuch-config"
-			}
+		}
 	}
 
 
@@ -35,6 +35,7 @@ To ensure that all hints are displayed, set this to `-1`.
 			"hints": {
 				"level": "-1"
 			}
+		}
 	}
 
 
@@ -53,6 +54,7 @@ This should probably point to the path where you have your Maildirs.
 			"notmuch": {
 				"db": "~\/Mail"
 			}
+		}
 	}
 
 # astroid.notmuch.exclude_tags
@@ -66,6 +68,7 @@ These are the notmuch tags used to [exclude certain tagged message from notmuch 
 			"notmuch": {
 				"excluded_tags": "muted,spam,deleted,ignore,junk"
 			}
+		}
 	}
 
 
@@ -78,6 +81,7 @@ These are the notmuch tags used to [exclude certain tagged message from notmuch 
 			"notmuch": {
 				"sent_tags": "sent"
 			}
+		}
 	}
 
 # thread_index.cell.hidden_tags
