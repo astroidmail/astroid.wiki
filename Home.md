@@ -42,6 +42,7 @@ Demos (screencasts):
 * [[Signing, Encrypting and Decrypting]]
 * [[Working with patches in Astroid]]
 
+Full list of options to [[Config]].
 
 # [[Development]]
 * [[Plugins]]
