@@ -57,7 +57,7 @@ This should probably point to the path where you have your Maildirs.
 		}
 	}
 
-# astroid.notmuch.exclude_tags
+# astroid.notmuch.excluded_tags
 
 These are the notmuch tags used to [exclude certain tagged message from notmuch queries results](https://notmuchmail.org/excluding/).
 
