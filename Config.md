@@ -1,6 +1,8 @@
 
 All default config options should be found in the source code of astroid: [config.cc](https://github.com/astroidmail/astroid/tree/master/src/config.cc).
 
+> This page is a work in progress to document all config options available in Astroid.  Feel free to contribute.
+
 # astroid.notmuch_config 
 
 This should point to your [notmuch] configuration file path.
