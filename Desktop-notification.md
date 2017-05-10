@@ -1,1 +1,1 @@
-This page has been moved to [[Processing mail|Processing mail#desktop notification]].
+This page has been moved to [[Processing mail|Advanced Polling and Processing mail#desktop notification]].
