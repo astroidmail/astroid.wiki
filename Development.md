@@ -38,7 +38,7 @@ $ gprof astroid > prof.out
 
 and use `gprof2dot` and `dot` (part of `graphviz`) to graph the output:
 ```sh
-$ gprof2dot prof.out | dot -Tpng -o prof.png
+$ gprof2dot -s prof.out | dot -Tpng -o prof.png
 ```
 
 now examine `prof.png`.
