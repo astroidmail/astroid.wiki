@@ -30,15 +30,8 @@ To profile, run `astroid`:
 $ astroid --no-auto-poll # no automatic polling
 ```
 
-this creates the file `gmon.out` in the current directory. Use `gprof` to parse the output:
+this creates the file `gmon.out` in the current directory. Use `gprof` to parse the output, and `gprof2dot` and `dot` (part of `graphviz`) to graph the output:
 
 ```sh
-$ gprof astroid > prof.out
+$ gprof astroid | gprof2dot -s | dot -Tpng -o prof.png
 ```
-
-and use `gprof2dot` and `dot` (part of `graphviz`) to graph the output:
-```sh
-$ gprof2dot -s prof.out | dot -Tpng -o prof.png
-```
-
-now examine `prof.png`.
