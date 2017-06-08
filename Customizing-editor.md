@@ -66,6 +66,16 @@ st -f 'Monospace' -w %3 -e nvim %1
 
 you could use another terminal, but it must support `XEmbed`, like [st](http://st.suckless.org/).
 
+### Atom or SublimeText
+```json
+"cmd": "\/Applications\/Atom.app\/Contents\/Resources\/app\/atom.sh -w %1",
+``` 
+or
+```json
+"cmd": "\/Users\/foo\/bin\/subl -w %1",
+``` 
+
+
 ## Message ID
 
 You can [configure astroid](./Astroid-setup#configuration) to use a specific username and hostname for the message-id:
