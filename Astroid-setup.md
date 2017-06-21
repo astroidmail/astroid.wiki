@@ -51,7 +51,7 @@ At last, you need to define which program to call to send your email. For instan
 * if you use [msmtp](http://msmtp.sourceforge.net/): `"accounts.id.sendmail": "msmtp --read-envelope-from -i -t"` 
 * if you use a sendmail compatible solution (e.g. postfix), the line should be: `"sendmail": "sendmail -i -t"` 
 
-> For sendmail: the `-i` is [__very__ important](https://github.com/astroidmail/astroid/issues/347).
+> For sendmail: the `-i` flag is [__very__ important](https://github.com/astroidmail/astroid/issues/347).
 
 [notmuchintro]: ./Introduction-to-notmuch
 
