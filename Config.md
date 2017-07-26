@@ -423,82 +423,131 @@ Options related to editing and composing messages.
 
     Type    : string
 	Default : "gvim -geom 10x10 --servername %2 --socketid %3 -f -c 'set ft=mail' '+set fileencoding=utf-8' '+set ff=unix' '+set enc=utf-8' '+set fo+=w' %1"
-	
+
+This option allows you to specify the exact command line to use for
+editting messages. See [Customizing-editor] for all the details.
+
 ## editor.external_editor
 
     Type    : boolean
 	Default : true
-	
+
+Set this flag to `true` when the editor is external, the instructs
+astroid that editting should not be embedded in its own windows and
+just the file argument is passed through to the `editor.cmd` option.
+
 ## editor.charset
 
     Type    : string
 	Default : "utf-8"
-	
+
+Which encoding does the editor use. 
 ## editor.attachment_directory
 
     Type    : directory-path
 	Default : "~"
 	
+When loading or saving attachment, use this directory path by default.
 ## editor.save_draft_on_force_quit
 
     Type    : boolean
 	Default : true
-	
+
+If a forced quit is detected by astroid, it makes an attempt to save
+unsent messages to a draft file if this option is set to `true`
 ## editor.attachment_words
 
     Type    : list
 	Default : attach
 	
-
+A list of words that astroid checks for in composed messages before
+sending. If any of these words are in the message and there is no
+attachment it may be likely that you have forgotten your
+attachments. Astroid will show you a warning.
 # Mail
 Options related to the contents of a mail message and its headers.
 ## mail.reply.quote_line
 
     Type    : string
 	Default : "Excerpts from %1's message of %2:"
-	
+
+When replying to a message, this line will be inserted before the
+message quoted. The placeholder `%1` is replace by the authorname of
+the message replied to and `%2` is replaced by the date of the
+message.
+
 ## mail.reply.mailinglist_reply_to_sender
 
     Type    : boolean
 	Default : true
-	
+
+When replying to a mailinglist, the reply will go to the sender of the
+message instead of to the list, if this option is set to `true`
 ## mail.forward.quote_line
 
     Type    : string
 	Default : "Forwarding %1's message of %2:"
-	
+
+Similar to `mail.reply.quote_line` but for forwarding messages.
+
 ## mail.forward.disposition
 
     Type    : string
 	Default : "inline"
-	
+
+Should messages be forwarded `inline` or `attachment`. 
 ## mail.sent_tags
 
     Type    : list
 	Default : sent
-	
+
+Astroid assigns these tags to messages it sends.
+
 ## mail.message_id_fqdn
 
     Type    : string
 	Default : ""
-	
+
+For all mail message a so called `message id` header is created. When
+this option is filled, the value is used as the domain part in the
+message id header.
+The default, that is when the option has no value, is to take the
+local hostname.
+
 ## mail.message_id_user
 
 	Type    : string
 	Default : ""
-	
+
+In addition to `mail.message_id.fqdn` there is also a user part in
+that message id header. You can specify herw what you want in that
+header. The default is `astroid`
+
+There is a section on why these two options can be useful in [Customizing-editor]
 ## mail.user_agent
 
     Type    : string
 	Default : "default"
-	
+
+Another header that is put into mail messages is the "User-Agent"
+header which gives receivers some information about which program was
+used to assemble the message. The contents of this head can be
+specified here. If you specify default something like this will be
+sent:
+
+`astroid/v0.9.1-47-g44fddc99 (https://github.com/astroidmail/astroid)`
+
+which is astroid along with its version and git revision.
+
 ## mail.send_delay
 
     Type    : integer
 	Default : 2
 	
-
-
+The number of seconds astroid will wait after you sent a message,
+before actually doing so. This gives you a chance to cancel it if
+needed.
+If you specify `0` then the message will be sent immediately
 
 # Crypto
 Astroid has some support for cryptographically signing and/or
@@ -514,12 +563,23 @@ only make sense if you are using that.
 
     Type    : file-path
 	Default : "gpg2"
-	
+
+The path to your GNUpg executable, or just the name of the program if
+it is in your `PATH`. 
+
 ## crypto.gpg.always_trust
 
     Type    : boolean
 	Default : true
 	
+This option determines if gpg, the program that does the encryption
+and signing, sets the value `always_trust` in its context.
+
+When it does, key validation is skipped and keys are assumed to be
+always valid and as such can be used in astroid.
+
+See the gnupg documentation for the details.
+
 # Saved searches
 As an interface to `notmuch` handling searches is a very common option
 in astroid. These are the options related to saving those searches for
@@ -528,23 +588,35 @@ repeated use.
 
     Type    : boolean
 	Default : false
-	
+
+Determines if astroid show the saved searches when starting
+up. Instead of the first startup query it shows the screen with your
+saved search and the configured search history.
+
+Note that if you set this to false and you have no startup queries
+configured, astroid will start up with a blank screen, which may be
+confusing, but it will be fully functional.
+
 ## saved_searches.save_history
 
     Type    : boolean
 	Default : true
-	
+
+Save a list of performed searches when set to `true`
 ## saved_searches.history_lines_to_show
 
     Type    : integer
 	Default : 15
-	
+
+How many searches should we show in the list. If you set this, show
+them all.
+
 ## saved_searches.history_lines
 
     Type    : integer
 	Default : 1000
 	
-
+Place an upper limit on how many searches astroid should save. 
 # Accounts
 You can have multiple account definitions in astroid. Each account
 gets a section in the config file under its name. In the description
@@ -559,41 +631,62 @@ accounts section to have your accounts listed.
     Type    : string
 	Default : "Charlie Root"
 	
+The name which you want to associate with the account, it will be used
+in the from address.
 ## accounts.[accountname].email
 
     Type    : string
 	Default : "root@localhost"
-	
+
+The email-address of the account, also used in the from address.
 ## accounts.[accountname].gpgkey
 
     Type    : string
 	Default : ""
-	
+
+Which gpg key is associated with this account. By specifying this,
+astroid can sign and encrypt your messages.
+
 ## accounts.[accountname].always_gpg_sign
 
     Type    : boolean
 	Default : false
-	
+
+Should astroid __always__ sign your messages?
+
 ## accounts.[accountname].sendmail
 
     Type    : string
 	Default : "msmtp -i -t"
-	
+
+What is the exact commandline to use when sending a message. This is
+important to get right. See also [Astroid-setup]
+
 ## accounts.[accountname].default
 
     Type    : boolean
 	Default : true
-	
+
+Is this the default account? This is only relevant if there is more
+than one account configured.
 ## accounts.[accountname].save_sent
 
     Type    : boolean
 	Default : true
-	
+
+Should astroid save sent messages somewhere? You probably want this
+set to `true` and configure the next option, or have your MTA do some
+magic to be able to have your sent messages available to you. Some
+people use an automatic BCC or FCC header.
+
 ## accounts.[accountname].save_sent_to
 
     Type    : directory-path
 	Default : /home/root/Mail/sent/cur/
-	
+
+This is the directory where astrodi will save the sent messages
+to. Note that the end of the directory ends here in `/cur/` which is a
+Maildir specific thing.
 ## accounts.[accountname].additional_sent_tags
 
     Type    : list
@@ -603,22 +696,35 @@ accounts section to have your accounts listed.
 
     Type    : directory-path
 	Default : /home/root/Mail/drafts/
-	
+
+Similar to `save_sent_to` this is the path where draft messages are
+saved. Note that here the end does not contain `/cur/` which in many
+cases has the effect that programs like `mbsync` will not sync your
+draft messages back to an IMAP server for example.
+
 ## accounts.[accountname].signature_file
 
     Type    : file-path
 	Default : ""
-	
+
+The location of the file which holds the message signature associated
+with this account.
 ## accounts.[accountname].signature_default_on
 
 	Type    : boolean
 	Default : true
-	
+
+Should the signature be inserted by default by astroid?
 ## accounts.[accountname].signature_attach
 
 	Type    : boolean
 	Default : false
-	
+
+Signatures can be inserted into the message as plain contents or
+attached to the message as a separate part. It's fairly common to not
+attach a signature (note: this is not a cryptographical signature as
+mentioned before) but to just append it to the message.
+
 ## accounts.[accountname].signature_separate
     
 	Type    : boolean
@@ -644,14 +750,40 @@ Options which don't fit under any of the other sections.
 
     Type    : integer
 	Default : 60
-	
+
+Astroid can poll the mail store for new and changed messages
+automatically. This options specifies the amount of seconds after
+which astroid repeats this. Polling means that a script `poll.sh` in
+the config directory is executed, so you will have to specify there
+what is needed in your situation.
+
 ## attachment.external_open_cmd
 
     Type    : string
 	Default : "xdg-open"
-	
+
+When opening attachment, this command is executed. The filename of the
+attachment is appended as an argument.
 ## startup.queries.[queryname]
 
     Type    : string
 	Default : see below
-	
+
+The section `startup.queries` contains lines in the form:
+
+`"NAME" : "...notmuch search term or query spec..."` 
+
+separated by comma's. Each `NAME` gets a tab in astroid and the query
+specified is executed in it, giving a list of threads as found by
+notmuch
+
+### Example
+```
+"startup": {
+        "queries": {
+            "INBOX": "tag:unread and not tag:deleted and not tag:muted",
+            "TODO": "tag:flagged",
+            "Drafts": "tag:draft"
+        }
+    }
+```
