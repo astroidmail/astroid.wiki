@@ -98,8 +98,10 @@ To ensure that all hints are displayed, set this to `-1`.
 A toggle that decides how a signature is added to a message. If the
 value is `"true"` then the signature will be separate from the message
 content and have the defacto standard signature separator `-- ` on its
-own line between the message and the 
-
-[comment]: # Gather all links here for easier maintenance
+own line between the message and the signature.
+If the value is `"false"` then the signature will be appended to the message 
+without separator line.
+The advantage of the separator line is that many mail programs use it to show the
+message and the signature in a different way, or hide it entirely
 
 
