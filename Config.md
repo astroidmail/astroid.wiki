@@ -125,81 +125,145 @@ thread-index screen.
     Type    : integer
 	Default : 6
 	
+When scrolling though an index, for example with the default key "J"
+this is the amount of rows astroid scrolls. So, larger values make you
+jump faster through the index and smaller values make you jump slower.
+
+A value smaller than 2 really makes no sense, but 1 will still
+work. Anything smaller or even negative will disable the jump.
+
 ## thread_index.sort_order
 
     Type    : string
 	Default : "newest"
-	
+
+This option determines how the threads in the index are sorted for
+display. The possible values for this option are:
+
+1. "newest" (default) : newest threads first (based on last msg?)
+2. "oldest"           : oldest threads first (based on last msg?)
+3. "messageid"        : sort by descending(?) messageid
+4. "unsorted"         : no attempt is made by astroid to sort the
+                        threads
+   
 ## thread_index.thread_load_step
 
     Type    : integer
 	Default : 250
 	
+This option is unused at the moment.
+
 ## thread_index.cell.font_description
 
     Type    : string
 	Default : "default"
 	
+Either the text `"default"` or a so called Pango FontDescription
+describing what font to use in the index.
+
+A bit more information on a Pango FontDescription can be found at: 
+http://www.pygtk.org/pygtk2reference/class-pangofontdescription.html#constructor-pangofontdescription
+
 ## thread_index.cell.line_spacing
 
     Type    : integer
 	Default : 2
 	
+The amount of vertical space, in pixels(?) to leave as spacing between
+each thread in the index.
 ## thread_index.cell.date_length
 
     Type    : integer
 	Default : 10
     
+The amount of characters to reserve for the date column
 ## thread_index.cell.message_count_length
 
     Type    : integer
     Default : 4
-    
+	
+The amount of characters to reserve for the message count column
+
 ## thread_index.cell.authors_length
 
     Type    : integer
 	Default : 20
-	
+
+The amount of characters to reserve for the authors column
+
 ## thread_index.cell.subject_color
 
     Type    : rgb hex
 	Default : #807d74
-	
+
+A specification of the foreground color of subjects in the
+thread-index screen.
 ## thread_index.cell.subject_color_selected
 
     Type    : rgb hex
 	Default : #000000
 	
+Specification of the foreground color of the subjects when the thread
+line has the focus in the thread-index screen.
 ## thread_index.cell.background_color_selected
 
     Type    : rgb hex
 	Default : ""
-	
+
+Specification of the background color in the thread-index
+screen. Empty mean that the GTK theme configurationb decides what to
+do with a selection.
+
 ## thread_index.cell.tags_length
 
     Type    : integer
 	Default : 80
 	
+The amount of characters to reserver for displaying the tags.
 ## thread_index.cell.tags_upper_color
 
     Type    : rgb hex
 	Default : #e5e5e5
 	
+Tags get assigned a color out of a range automatically based on their
+name. This option value determines the upper value of the colors in
+the range.
+
 ## thread_index.cell.tags_lower_color
 
     Type    : rgb hex
 	Default : #333333
-	
+
+Tags get assigned a color out of a range automatically based on their
+name. This option value determines the lower value of the colors in
+the range.
+
 ## thread_index.cell.tags_alpha
 
     Type    : float
 	Default : 0.5
-	
+
+This fraction determines how transparent tags are displayed and ranges
+from 0 to 1. A value of 0 would mean that the tags are totally
+transparent and a value of 1 means totally oblique.
+
+The option is called `alpha` because a common technique to get things
+to display with the illusion of transparancy is
+called
+[Alpha compositing](https://en.wikipedia.org/wiki/Alpha_compositing)
+
+If it were me, i'd have called it transparency
+
 ## thread_index.cell.hidden_tags
 
     Type    : list
 	Default : attachment,flagged,unread
 	
+A list of tags which you do not want to see in the tag
+display. Typically these are tags for which another visual clue exists
+already. For example, the attachment icon shows that there is an
+attachment, so the tag is redundant and is hidden by default.
+
 
 # Thread view
 When drilling down on a thread a screen opens where you can view a
@@ -210,56 +274,116 @@ options in this section apply to all of these thread-view screens.
     Type    : boolean
 	Default : false
 	
+If a message has multiple parts and one of them is html, you can
+choose to have that part opened by an external application (typically
+your internet browser) or have astroid render it inside the
+thread-view.
+
 ## thread_view.open_external_link
 
     Type    : string
 	Default : "xdg-open"
-	
+
+If a message contains links to external content, use the value of this
+option to spawn an external progrma to open such links. The link is
+taken from the message and appended to the configured string at the
+end.
+
+
 ## thread_view.default_save_directory
 
     Type    : directory-path
 	Default : "~"
-	
+
+This option configures the default directory where to save messages.
+
 ## thread_view.indent_messages
 
     Type    : boolean
 	Default : false
-	
+
+If this option is set to `true` the messages in the thread-view are
+indented with respect to their parent if a message is a reply to it
+thus forming a 'tree' of the messages. This might make it easier to
+navigate long threads.
+
 ## thread_view.code_prettify.enable
 
     Type    : boolean
 	Default : true
-	
+
+Astroid has the option to prettify certain pieces of code in
+messages. This options is the main swithch to enable this feature. See
+the options below on how to fine-tune it.
+
+For the code prettifying astroid makes out calls to an external site
+which runs https://github.com/google/code-prettify 
+
 ## thread_view.code_prettify.for_tags
 
     Type    : list
 	Default : ""
-	
+
+Only prettify messages which are tagged with a tag contained in this
+option. If the option is left empty, prettifying is done for all
+messages, assuming the `code_prettify_enable` option has been set to
+`true`
+
 ## thread_view.code_prettify.code_tag
 
     Type    : string
 	Default : "```"
-	
+
+The contents of this option is used as the trigger for astroid where
+to start prettifying things. 
 ## thread_view.code_prettify.enable_for_patches
 
     Type    : boolean
 	Default : true
 	
+Regardless of the `prettify_for_tags` setting you can enable
+prettifying code when a mail _is a patch_. The definition that astroid
+uses to determine if a message is a patch has 2 criteria:
+
+1. the subject matches the regular expression `\\[PATCH.*\\]` 
+2. the subject does NOT start with `RE:`, likely making the message a reply.
+
+If those 2 conditions are met astroid considers the message a patch
+and if this option is set to `true` will enable prettifying for that
+message.
+
 ## thread_view.gravatar.enable
 
     Type    : boolean
 	Default : true
-	
+
+Gravatar is a system which maps email adresses to images, or _avatars_, with the
+intent to show next to the email-adres. This mapping is provided by
+the site https://gravatar.com.
+If you set this option to `true`, astroid will send an email-adres to
+gravator.com and retrieve an avatar-image stored there for the owner
+of that email-address.
+
 ## thread_view.mark_unread_delay
 
     Type    : float
 	Default : .5
 	
+When viewing a message, the tag `unread` will be removed, because the
+message has been viewed. This option configures the amount of time
+astroid will wait before doing that.
+The idea is that you can see that the message __was__ unread while
+viewing the message. 
+
 ## thread_view.expand_flagged
 
     Type    : boolean
 	Default : true
 	
+In the thread view messages have two states, they are either collapsed
+(showing just a summary) or expanded (showing the whole message). This
+toggle makes messages that are `flagged` (i.e. have that tag) be
+expanded by default.
 
 # General 
 General options, surprisingly all about how time and dates should be
