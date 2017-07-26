@@ -5,8 +5,10 @@ the file [config.cc](https://github.com/astroidmail/astroid/tree/master/src/conf
 
 > This page is a work in progress to document all config options available in Astroid.  Feel free to contribute.
 
-# Format 
-Each configuration option is an entry in the astroid config file
+# Introduction
+This page describes every configation option for astroid.
+
+Each option is an entry in the astroid config file
 (typically `$HOME/.config/astroid/config ` see also
 wiki:Astroid-setup)
 
@@ -34,10 +36,20 @@ This notation saves us from continuously writing out the whole JSON
 tree and makes the document more readable.
 
 Options are always written between double quotes, but do have certain
-types like `string`,`file-path`, `boolean` or `integer`
+types. Possible types:
+
+- `string`			: "A line of text"
+- `file-path`		: a path to a file in the filesystem 
+- `directory-path`	: a path to a directory in the filesystem
+- `rgb hex`			: a _css-like_ color specification in #rrggbb format
+- `boolean`			: "true" or "false"
+- `integer`			: a number
+- `float`			: floating point number (ex. `0.5`)
+- `list`			: a, comma, separated, list 
 
 [comment]: # detail value restrictions of the types
 
+# Astroid
 ## astroid.config.version
 
     Type    : integer
@@ -48,15 +60,27 @@ astroid internally to help you with upgrading to newer astroid version
 which introduce new configuration items. This setting is normally not
 changed by the user.
 
+## astroid.debug.dryrun_sending
+
+    Type    : boolean
+	Default : false
+	
+This option can be helpful while you are configuring your astroid
+setup, which may be a bit of work. When set to true, this option does
+a dry-run on sending messages, that is the program does not actually
+send the messages, but otherwise behaves as if it was normally
+configured.
+
 ## astroid.notmuch_config 
 
     Type    : filepath
     Default : Depends on the [notmuch] configuration file location
 
-This should point to your [notmuch](http://notmuchmail.org/) configuration file path. Astroid
-reads some settings from your notmuch configuration and uses
-them. This setting is typically automatically configured when you
-first start using astroid (see: wiki:Astroid-setup)
+This should point to your [notmuch](http://notmuchmail.org/)
+configuration file path. Astroid reads some settings from your notmuch
+configuration and uses them. This setting is typically automatically
+configured when you first start using astroid (see:
+wiki:Astroid-setup)
 
 
 ### Example
@@ -90,9 +114,377 @@ To ensure that all hints are displayed, set this to `-1`.
 [comment]: # TODO: make inventory of hints and table them up here, grouped by level
 
 
+
+
+# Thread index options
+When astroid opens, you typically see a list of threads first; the
+thread-index. The options in this section are applicable to these
+thread-index screen.
+## thread_index.page_jump_rows
+
+    Type    : integer
+	Default : 6
+	
+## thread_index.sort_order
+
+    Type    : string
+	Default : "newest"
+	
+## thread_index.thread_load_step
+
+    Type    : integer
+	Default : 250
+	
+## thread_index.cell.font_description
+
+    Type    : string
+	Default : "default"
+	
+## thread_index.cell.line_spacing
+
+    Type    : integer
+	Default : 2
+	
+## thread_index.cell.date_length
+
+    Type    : integer
+	Default : 10
+    
+## thread_index.cell.message_count_length
+
+    Type    : integer
+    Default : 4
+    
+## thread_index.cell.authors_length
+
+    Type    : integer
+	Default : 20
+	
+## thread_index.cell.subject_color
+
+    Type    : rgb hex
+	Default : #807d74
+	
+## thread_index.cell.subject_color_selected
+
+    Type    : rgb hex
+	Default : #000000
+	
+## thread_index.cell.background_color_selected
+
+    Type    : rgb hex
+	Default : ""
+	
+## thread_index.cell.tags_length
+
+    Type    : integer
+	Default : 80
+	
+## thread_index.cell.tags_upper_color
+
+    Type    : rgb hex
+	Default : #e5e5e5
+	
+## thread_index.cell.tags_lower_color
+
+    Type    : rgb hex
+	Default : #333333
+	
+## thread_index.cell.tags_alpha
+
+    Type    : float
+	Default : 0.5
+	
+## thread_index.cell.hidden_tags
+
+    Type    : list
+	Default : attachment,flagged,unread
+	
+
+# Thread view
+When drilling down on a thread a screen opens where you can view a
+summary of the individual messages in a thread; the thread view. The
+options in this section apply to all of these thread-view screens.
+## thread_view.open_html_part_external
+
+    Type    : boolean
+	Default : false
+	
+## thread_view.open_external_link
+
+    Type    : string
+	Default : "xdg-open"
+	
+## thread_view.default_save_directory
+
+    Type    : directory-path
+	Default : "~"
+	
+## thread_view.indent_messages
+
+    Type    : boolean
+	Default : false
+	
+## thread_view.code_prettify.enable
+
+    Type    : boolean
+	Default : true
+	
+## thread_view.code_prettify.for_tags
+
+    Type    : list
+	Default : ""
+	
+## thread_view.code_prettify.code_tag
+
+    Type    : string
+	Default : "```"
+	
+## thread_view.code_prettify.enable_for_patches
+
+    Type    : boolean
+	Default : true
+	
+## thread_view.gravatar.enable
+
+    Type    : boolean
+	Default : true
+	
+## thread_view.mark_unread_delay
+
+    Type    : float
+	Default : .5
+	
+## thread_view.expand_flagged
+
+    Type    : boolean
+	Default : true
+	
+
+# General 
+General options, surprisingly all about how time and dates should be
+displayed on the screen.
+## general.time.clock_format
+
+    Type    : string
+	Default : "local"
+	
+## general.time.same_year
+
+    Type    : string
+	Default : "%b %-e"
+	
+## general.time.diff_year
+
+    Type    : string
+	Default : "%x"
+	
+
+# Editor
+Options related to editing and composing messages.
+## editor.cmd
+
+    Type    : string
+	Default : "gvim -geom 10x10 --servername %2 --socketid %3 -f -c 'set ft=mail' '+set fileencoding=utf-8' '+set ff=unix' '+set enc=utf-8' '+set fo+=w' %1"
+	
+## editor.external_editor
+
+    Type    : boolean
+	Default : true
+	
+## editor.charset
+
+    Type    : string
+	Default : "utf-8"
+	
+## editor.attachment_directory
+
+    Type    : directory-path
+	Default : "~"
+	
+## editor.save_draft_on_force_quit
+
+    Type    : boolean
+	Default : true
+	
+## editor.attachment_words
+
+    Type    : list
+	Default : attach
+	
+
+# Mail
+Options related to the contents of a mail message and its headers.
+## mail.reply.quote_line
+
+    Type    : string
+	Default : "Excerpts from %1's message of %2:"
+	
+## mail.reply.mailinglist_reply_to_sender
+
+    Type    : boolean
+	Default : true
+	
+## mail.forward.quote_line
+
+    Type    : string
+	Default : "Forwarding %1's message of %2:"
+	
+## mail.forward.disposition
+
+    Type    : string
+	Default : "inline"
+	
+## mail.sent_tags
+
+    Type    : list
+	Default : sent
+	
+## mail.message_id_fqdn
+
+    Type    : string
+	Default : ""
+	
+## mail.message_id_user
+
+	Type    : string
+	Default : ""
+	
+## mail.user_agent
+
+    Type    : string
+	Default : "default"
+	
+## mail.send_delay
+
+    Type    : integer
+	Default : 2
+	
+
+
+
+# Crypto
+Astroid has some support for cryptographically signing and/or
+encrypting your messages. Note that this is different from a mail
+signature, which is just a piece of text added to your message, while
+a cryptographic signature signals that you can prove to the receiver
+of the message that you actually are who you say you are.
+
+Astroid interfaces with [GNUpg](https://gnupg.org) so these options
+only make sense if you are using that.
+
+## crypto.gpg.path
+
+    Type    : file-path
+	Default : "gpg2"
+	
+## crypto.gpg.always_trust
+
+    Type    : boolean
+	Default : true
+	
+# Saved searches
+As an interface to `notmuch` handling searches is a very common option
+in astroid. These are the options related to saving those searches for
+repeated use.
+## saved_searches.show_on_startup
+
+    Type    : boolean
+	Default : false
+	
+## saved_searches.save_history
+
+    Type    : boolean
+	Default : true
+	
+## saved_searches.history_lines_to_show
+
+    Type    : integer
+	Default : 15
+	
+## saved_searches.history_lines
+
+    Type    : integer
+	Default : 1000
+	
+
+# Accounts
+You can have multiple account definitions in astroid. Each account
+gets a section in the config file under its name. In the description
+of the options this is represented by `[accountname]`
+
+The defaults listed for these options are for the `charlie` demo
+account created on first use of astroid. You will need to change the
+accounts section to have your accounts listed.
+
+## accounts.[accountname].name
+
+    Type    : string
+	Default : "Charlie Root"
+	
+## accounts.[accountname].email
+
+    Type    : string
+	Default : "root@localhost"
+	
+## accounts.[accountname].gpgkey
+
+    Type    : string
+	Default : ""
+	
+## accounts.[accountname].always_gpg_sign
+
+    Type    : boolean
+	Default : false
+	
+## accounts.[accountname].sendmail
+
+    Type    : string
+	Default : "msmtp -i -t"
+	
+## accounts.[accountname].default
+
+    Type    : boolean
+	Default : true
+	
+## accounts.[accountname].save_sent
+
+    Type    : boolean
+	Default : true
+	
+## accounts.[accountname].save_sent_to
+
+    Type    : directory-path
+	Default : /home/root/Mail/sent/cur/
+	
+## accounts.[accountname].additional_sent_tags
+
+    Type    : list
+	Default : sent
+	
+## accounts.[accountname].save_drafts_to
+
+    Type    : directory-path
+	Default : /home/root/Mail/drafts/
+	
+## accounts.[accountname].signature_file
+
+    Type    : file-path
+	Default : ""
+	
+## accounts.[accountname].signature_default_on
+
+	Type    : boolean
+	Default : true
+	
+## accounts.[accountname].signature_attach
+
+	Type    : boolean
+	Default : false
+	
 ## accounts.[accountname].signature_separate
     
-	Type    : Boolean
+	Type    : boolean
 	Default : false
 
 A toggle that decides how a signature is added to a message. If the
@@ -104,4 +496,25 @@ without separator line.
 The advantage of the separator line is that many mail programs use it to show the
 message and the signature in a different way, or hide it entirely
 
+This option is only relevant for inline signatures. If you have
+configured astroid to have your signature as attachment, this option
+has no effect
 
+
+# Misc
+Options which don't fit under any of the other sections.
+## poll.interval
+
+    Type    : integer
+	Default : 60
+	
+## attachment.external_open_cmd
+
+    Type    : string
+	Default : "xdg-open"
+	
+## startup.queries.[queryname]
+
+    Type    : string
+	Default : see below
+	
