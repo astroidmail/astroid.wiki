@@ -392,17 +392,30 @@ displayed on the screen.
 
     Type    : string
 	Default : "local"
-	
+
+This option specifies how time should be displayed and can have 4
+values:
+   1. "local" (default) : the locale on the machien determines how to
+                          show time
+   2. "12h" : use a 12-hour notation
+   3. "24h" : use a 24-hour notation
+   4. "year": not sure what this does.
+   
 ## general.time.same_year
 
     Type    : string
 	Default : "%b %-e"
 	
+If messages are from __the same year__ as the current date, this format is
+used to display the date of the message.
+
 ## general.time.diff_year
 
     Type    : string
 	Default : "%x"
-	
+
+If messages are from __different__ year than the current date, this
+format is ues to display the date of the message.
 
 # Editor
 Options related to editing and composing messages.
