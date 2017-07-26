@@ -1,5 +1,7 @@
 
-All default config options should be found in the source code of astroid: [config.cc](https://github.com/astroidmail/astroid/tree/master/src/config.cc).
+All default config options should be found in
+the file [config.cc] [config.cc] of astroid.
+
 
 > This page is a work in progress to document all config options available in Astroid.  Feel free to contribute.
 
@@ -33,7 +35,8 @@ tree and makes the document more readable.
 
 Options are always written between double quotes, but do have certain
 types like `string`,`file-path`, `boolean` or `integer`
-(TODO: detail value restrictions of the types)
+
+[comment]: # detail value restrictions of the types
 
 ## astroid.config.version
 
@@ -48,14 +51,13 @@ changed by the user.
 ## astroid.notmuch_config 
 
     Type    : filepath
-	Default : [notmuch] configuration file location
+	Default : Depends on the [notmuch] configuration file location
 
-This should point to your [notmuch] configuration file path. Astroid
+This should point to your [not much] [notmuch] configuration file path. Astroid
 reads some settings from your notmuch configuration and uses
 them. This setting is typically automatically configured when you
 first start using astroid (see: wiki:Astroid-setup)
 
-[notmuch]: http://notmuchmail.org/
 
 ### Example
 
@@ -85,8 +87,7 @@ To ensure that all hints are displayed, set this to `-1`.
 
     "level": "-1"
 
-(TODO: make inventory of hints and table them up here, grouped by
-level)
+[comment]: # TODO: make inventory of hints and table them up here, grouped by level
 
 
 ## accounts.[accountname].signature_separate
@@ -98,3 +99,7 @@ A toggle that decides how a signature is added to a message. If the
 value is `"true"` then the signature will be separate from the message
 content and have the defacto standard signature separator `-- ` on its
 own line between the message and the 
+
+[comment]: # Gather all links here for easier maintenance
+[config.cc]: https://github.com/astroidmail/astroid/tree/master/src/config.cc
+[notmuch]: http://notmuchmail.org/
