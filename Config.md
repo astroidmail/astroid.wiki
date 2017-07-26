@@ -10,7 +10,7 @@ This page describes every configation option for astroid.
 
 Each option is an entry in the astroid config file
 (typically `$HOME/.config/astroid/config ` see also
-wiki:Astroid-setup)
+[Astroid-setup](Astroid-setup))
 
 We describe the options in a _dotted notation_ like for example
 `astroid.config.version`. In the actual file this means the option can
@@ -80,7 +80,7 @@ This should point to your [notmuch](http://notmuchmail.org/)
 configuration file path. Astroid reads some settings from your notmuch
 configuration and uses them. This setting is typically automatically
 configured when you first start using astroid (see:
-wiki:Astroid-setup)
+[Astroid-setup](Astroid-setup))
 
 
 ### Example
@@ -425,7 +425,7 @@ Options related to editing and composing messages.
 	Default : "gvim -geom 10x10 --servername %2 --socketid %3 -f -c 'set ft=mail' '+set fileencoding=utf-8' '+set ff=unix' '+set enc=utf-8' '+set fo+=w' %1"
 
 This option allows you to specify the exact command line to use for
-editting messages. See [Customizing-editor] for all the details.
+editting messages. See [Customizing-editor](Customizing-editor) for all the details.
 
 ## editor.external_editor
 
@@ -523,7 +523,7 @@ In addition to `mail.message_id.fqdn` there is also a user part in
 that message id header. You can specify herw what you want in that
 header. The default is `astroid`
 
-There is a section on why these two options can be useful in [Customizing-editor]
+There is a section on why these two options can be useful in [Customizing-editor](Customizing-editor)
 ## mail.user_agent
 
     Type    : string
@@ -660,7 +660,7 @@ Should astroid __always__ sign your messages?
 	Default : "msmtp -i -t"
 
 What is the exact commandline to use when sending a message. This is
-important to get right. See also [Astroid-setup]
+important to get right. See also [Astroid-setup](Astroid-setup)
 
 ## accounts.[accountname].default
 
