@@ -1,4 +1,7 @@
 # Tour of Astroid
+
+* [[Configuration reference|Config]]
+
 ## Getting started
 
 * [[Astroid in your general mail setup]]
