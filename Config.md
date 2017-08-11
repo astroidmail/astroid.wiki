@@ -675,9 +675,12 @@ than one account configured.
 	Default : true
 
 Should astroid save sent messages somewhere? You probably want this
-set to `true` and configure the next option, or have your MTA do some
-magic to be able to have your sent messages available to you. Some
-people use an automatic BCC or FCC header.
+set to `true` and configure the next option.
+
+Another option is to configure your MTA (msmtp, postfix etc.) to do some
+magic to messages being sent out.  For example, postfix has a
+`always_bcc` option which takes an email address; it will send a copy
+of all outgoing messages to that address.
 
 ## accounts.[accountname].save_sent_to
 
