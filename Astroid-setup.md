@@ -53,6 +53,8 @@ At last, you need to define which program to call to send your email. For instan
 
 > For sendmail: the `-i` flag is [__very__ important](https://github.com/astroidmail/astroid/issues/347).
 
+Make sure that you configure your sendmail program to __remove__ BCC headers.
+
 [notmuchintro]: ./Introduction-to-notmuch
 
 ------------------
