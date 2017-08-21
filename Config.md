@@ -19,7 +19,7 @@ be found as follows.
     {
       "astroid" : {
 		  "config" : {
-			  "version" : "8"
+			  "version" : "9"
 		  }
 	  }
     }
@@ -30,7 +30,7 @@ That is, follow the "path" to the "version" option by going via
 The examples given is what you would write on the line where you find
 the option, so for the above an example would look like:
 
-    "version" : "8"
+    "version" : "9"
 	
 This notation saves us from continuously writing out the whole JSON
 tree and makes the document more readable.
