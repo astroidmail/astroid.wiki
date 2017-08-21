@@ -687,9 +687,10 @@ of all outgoing messages to that address.
     Type    : directory-path
 	Default : /home/root/Mail/sent/cur/
 
-This is the directory where astrodi will save the sent messages
+This is the directory where astroid will save the sent messages
 to. Note that the end of the directory ends here in `/cur/` which is a
 Maildir specific thing.
+
 ## accounts.[accountname].additional_sent_tags
 
     Type    : list
@@ -745,6 +746,10 @@ message and the signature in a different way, or hide it entirely
 This option is only relevant for inline signatures. If you have
 configured astroid to have your signature as attachment, this option
 has no effect
+
+## accounts.[accountname].select_query
+
+A notmuch query used to select this account as sender when replying or forwarding, if the original message matches the specified query. Blank means no query. If no query is specified, first any of your account emails that are present in any of the From, To, Cc, or Bcc fields are used. If none matches, the default account is used.
 
 
 # Misc
