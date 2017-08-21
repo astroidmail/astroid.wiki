@@ -21,12 +21,9 @@ you can run:
 
 to create a new configuration file in the default location, you can also specify a location of the new config file with the `-c` argument.
 
-
 ## Where to find your mail database
 
-You should probably look at the following properties specifically to see if they match your setup:
-
-`"astroid.notmuch.db": "~/Mail"` should point out to the directory where your mail is. This is the same as the `database.path` for [notmuch][notmuchintro].
+astroid reads your notmuch configuration file to find the notmuch database, you can specify a non-standard notmuch configuration file with the `astroid.notmuch_config` setting.
 
 ## What your email account is
 
@@ -40,12 +37,14 @@ Some self-explanatory variables that you probably want to configure are (where `
     "gpgkey": "0x000000000",
     "save_sent_to": "/home/jane/Mail/sent/cur/",
     "save_drafts_to": "/home/jane/Mail/drafts/",
-    ...
+    etc
   }
 },
 ```
 
-> Check the [[configuration reference|Config#accounts]] for a full list of options.
+you can copy this and use an unique identifier (`exampleaccount`) to add several accounts. Use the example generated using `astroid --new-config` as the most up-to-date template.
+
+> Check the [[configuration reference|Config#accounts]] for a full list of options with their documentation.
 
 ## How to send email
 
