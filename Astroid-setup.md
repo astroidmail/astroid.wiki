@@ -39,10 +39,13 @@ Some self-explanatory variables that you probably want to configure are (where `
     "email": "jane.doe@example.org",
     "gpgkey": "0x000000000",
     "save_sent_to": "/home/jane/Mail/sent/cur/",
-    "save_drafts_to": "/home/jane/Mail/drafts/"
+    "save_drafts_to": "/home/jane/Mail/drafts/",
+    ...
   }
 },
 ```
+
+> Check [[Config#Accounts]] for a full list of options.
 
 ## How to send email
 
