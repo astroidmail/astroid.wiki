@@ -45,7 +45,7 @@ Some self-explanatory variables that you probably want to configure are (where `
 },
 ```
 
-> Check [[Config#Accounts]] for a full list of options.
+> Check the [[configuration reference|Config#accounts]] for a full list of options.
 
 ## How to send email
 
