@@ -5,9 +5,9 @@
 
 ## Debugging using `gdb`
 
-[[Compile|Compiling-and-Installing]] without `--release` argument to enable debugging:
+[[Compile|Compiling-and-Installing]] without the `--release` option to enable debugging:
 ```sh
-$ scons
+$ scons # (not using --release)
 ```
 
 Then run astroid using `gdb` (here without starting the automatic polling):
