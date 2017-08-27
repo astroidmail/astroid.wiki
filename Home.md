@@ -1,5 +1,7 @@
 Welcome to the *astroid* wiki!
 
+* [[Configuration reference|Config]]
+
 # Tour of Astroid
 
 Demos (screencasts): 
@@ -42,10 +44,11 @@ Demos (screencasts):
 * [[Signing, Encrypting and Decrypting]]
 * [[Working with patches in Astroid]]
 
-Full list of options to [[Config]].
 
 # [[Development]]
 * [[Plugins]]
 * [[Contributing]]
   + [[Style]]
   + [[Releasing]]
+* [[Debugging|Development#debugging-using-gdb]]
+* [[Profiling|Development#profiling-using-gprof]]
