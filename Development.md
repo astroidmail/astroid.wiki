@@ -5,7 +5,7 @@
 
 ## Debugging using `gdb`
 
-Compile without `--release` argument to enable debugging:
+[[Compile|Compiling-and-Installing]] without `--release` argument to enable debugging:
 ```sh
 $ scons
 ```
