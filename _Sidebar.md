@@ -43,3 +43,5 @@
 * [[Contributing]]
   + [[Style]]
   + [[Releasing]]
+* [[Debugging|Development#debugging-using-gdb]]
+* [[Profiling|Development#profiling-using-gprof]]
