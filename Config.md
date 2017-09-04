@@ -580,6 +580,13 @@ always valid and as such can be used in astroid.
 
 See the gnupg documentation for the details.
 
+## crypto.gpg.auto_key_retrieve
+
+    Type    : boolean
+	Default : false
+	
+This option determines if unkown keys are retrieved by astroid automatically.
+
 # Saved searches
 As an interface to `notmuch` handling searches is a very common option
 in astroid. These are the options related to saving those searches for
