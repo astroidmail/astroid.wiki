@@ -1,6 +1,6 @@
 # Tour of Astroid
 
-* [[Configuration reference|Config]]
+* [[Configuration Reference|Configuration Reference]]
 
 ## Getting started
 
