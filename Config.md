@@ -248,7 +248,7 @@ from 0 to 1. A value of 0 would mean that the tags are totally
 transparent and a value of 1 means totally oblique.
 
 The option is called `alpha` because a common technique to get things
-to display with the illusion of transparancy is
+to display with the illusion of transparency is
 called
 [Alpha compositing](https://en.wikipedia.org/wiki/Alpha_compositing)
 
@@ -285,7 +285,7 @@ thread-view.
 	Default : "xdg-open"
 
 If a message contains links to external content, use the value of this
-option to spawn an external progrma to open such links. The link is
+option to spawn an external program to open such links. The link is
 taken from the message and appended to the configured string at the
 end.
 
@@ -313,7 +313,7 @@ navigate long threads.
 	Default : true
 
 Astroid has the option to prettify certain pieces of code in
-messages. This options is the main swithch to enable this feature. See
+messages. This options is the main switch to enable this feature. See
 the options below on how to fine-tune it.
 
 For the code prettifying astroid makes out calls to an external site
@@ -357,10 +357,10 @@ message.
     Type    : boolean
 	Default : true
 
-Gravatar is a system which maps email adresses to images, or _avatars_, with the
+Gravatar is a system which maps email addresses to images, or _avatars_, with the
 intent to show next to the email-adres. This mapping is provided by
 the site https://gravatar.com.
-If you set this option to `true`, astroid will send an email-adres to
+If you set this option to `true`, astroid will send an email-address to
 gravator.com and retrieve an avatar-image stored there for the owner
 of that email-address.
 
@@ -395,7 +395,7 @@ displayed on the screen.
 
 This option specifies how time should be displayed and can have 4
 values:
-   1. "local" (default) : the locale on the machien determines how to
+   1. "local" (default) : the locale on the machine determines how to
                           show time
    2. "12h" : use a 12-hour notation
    3. "24h" : use a 24-hour notation
@@ -415,7 +415,7 @@ used to display the date of the message.
 	Default : "%x"
 
 If messages are from __different__ year than the current date, this
-format is ues to display the date of the message.
+format is used to display the date of the message.
 
 # Editor
 Options related to editing and composing messages.
@@ -425,7 +425,7 @@ Options related to editing and composing messages.
 	Default : "gvim -geom 10x10 --servername %2 --socketid %3 -f -c 'set ft=mail' '+set fileencoding=utf-8' '+set ff=unix' '+set enc=utf-8' '+set fo+=w' %1"
 
 This option allows you to specify the exact command line to use for
-editting messages. See [Customizing-editor](Customizing-editor) for all the details.
+editing messages. See [Customizing-editor](Customizing-editor) for all the details.
 
 ## editor.external_editor
 
@@ -433,7 +433,7 @@ editting messages. See [Customizing-editor](Customizing-editor) for all the deta
 	Default : true
 
 Set this flag to `true` when the editor is external, the instructs
-astroid that editting should not be embedded in its own windows and
+astroid that editing should not be embedded in its own windows and
 just the file argument is passed through to the `editor.cmd` option.
 
 ## editor.charset
@@ -520,7 +520,7 @@ local hostname.
 	Default : ""
 
 In addition to `mail.message_id.fqdn` there is also a user part in
-that message id header. You can specify herw what you want in that
+that message id header. You can specify here what you want in that
 header. The default is `astroid`
 
 There is a section on why these two options can be useful in [Customizing-editor](Customizing-editor)
@@ -585,7 +585,7 @@ See the gnupg documentation for the details.
     Type    : boolean
 	Default : false
 	
-This option determines if unkown keys are retrieved by astroid automatically.
+This option determines if unknown keys are retrieved by astroid automatically.
 
 # Saved searches
 As an interface to `notmuch` handling searches is a very common option
