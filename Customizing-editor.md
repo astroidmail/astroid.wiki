@@ -58,6 +58,10 @@ You can use the notmuch-message-mode for composing email in emacs by having this
 (require 'notmuch)
 (add-to-list 'auto-mode-alist '("user@localhost.domain.tld" . notmuch-message-mode))
 ```
+### neovim (through rxvt-unicode (urxvt))
+```sh
+urxvt -embed %3 -e nvim %1
+```
 
 ### neovim (through [`st`](http://st.suckless.org/))
 ```sh
