@@ -1,6 +1,6 @@
 Welcome to the *astroid* wiki!
 
-* [[Configuration reference|Config]]
+* [[Configuration Reference|Configuration Reference]]
 
 # Tour of Astroid
 
