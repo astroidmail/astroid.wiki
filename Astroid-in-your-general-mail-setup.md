@@ -2,7 +2,7 @@ Astroid is a Mail User Agent. As such, all Astroid provides is a graphical inter
 
 A typical mail setup using Astroid can include:
 
- - [OfflineIMAP] to fetch/sync your mail between your local computer and an email service provider 
+ - [OfflineIMAP] to fetch/sync your mail between your local computer and an email service provider (Note however that astroid modifies notmuch tags, which won't be picked up by offlineimap and hence won't be synced to Gmail. Thus, offlineimap alone isn't a good option. See #396)
  - [notmuch] to index and search your mail
  - [msmtp] to send your mail through your email service provider
  - astroid to read, view, write, modify, organise your mail through a graphical interface
