@@ -66,9 +66,12 @@ urxvt -embed %3 -e nvim %1
 ### neovim (through [`st`](http://st.suckless.org/))
 ```sh
 st -f 'Monospace' -w %3 -e nvim %1
-``` 
 
-you could use another terminal, but it must support `XEmbed`, like [st](http://st.suckless.org/).
+# With more font options specified
+st -f 'Inconsolata:style=Bold:size=14' -w %3 -e nvim %1
+```
+
+You could use another terminal, but it must support `XEmbed`, like [st](http://st.suckless.org/).
 
 ### Atom or SublimeText
 ```json
