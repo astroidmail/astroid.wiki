@@ -2,7 +2,7 @@ There is a package in AUR: [astroid](https://aur.archlinux.org/packages/astroid/
 
 ## webkitgtk2 (webkit2gtk)
 
-[webkitgtk2](https://aur.archlinux.org/pkgbase/webkitgtk) takes a very long time to compile, it just to be provided as a binary package in Arch Linux. A build is available here:
+[webkitgtk2](https://aur.archlinux.org/pkgbase/webkitgtk) takes a very long time to compile. It used to be provided as a binary package in Arch Linux, but not anymore, so we have a version here:
 
 https://mrblog.nl/files/2017/09/webkitgtk2-2.4.11-6-x86_64.pkg.tar.xz
 
