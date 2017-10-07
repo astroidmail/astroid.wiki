@@ -1,4 +1,4 @@
-_astroid_ uses [scons](http://www.scons.org/) for building, also you might need [git](http://git-scm.com) for the build
+_astroid_ uses [meson](http://mesonbuild.com/) for building, also you might need [git](http://git-scm.com) for the build
 process to work properly. Both should be available in most distributions.
 
 A fairly recent version of [GTK+](http://www.gtk.org/) and [glib](https://developer.gnome.org/glib/) with their
@@ -8,21 +8,26 @@ A fairly recent version of [GTK+](http://www.gtk.org/) and [glib](https://develo
 
 ### compiling
 
-` $ scons `
+```
+$ meson build
+$ cd build && ninja
+```
 
 to run the tests do:
 
-` $ scons test `
+```
+$ cd build && ninja test
+```
 
 ### installing
 
 Configure with a prefix and install:
 ```
-$ scons --prefix=/usr build
-$ scons --prefix=/usr install
+$ meson --prefix=/usr build
+$ cd build && ninja && ninja install
 ```
 
-this will install the `astroid` binary into `/usr/bin/` and data files into `/usr/share/astroid/`.
+this will install the `astroid` binary into `/usr/bin/` and data files into `/usr/share/astroid/`. You can use `$DESTDIR` to specify an install root.
 
 
 ### Distribution specific information
