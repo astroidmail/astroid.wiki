@@ -19,15 +19,12 @@ Please follow the [[Style]] as well as the general conventions in the source cod
 
 ## Tests
 
-We use the [Boost Test](http://www.boost.org/doc/libs/1_57_0/libs/test/doc/html/index.html) suite, refer to the [test/](https://github.com/gauteh/astroid/tree/master/test) directory for how to set up a test. The [test_generic](https://github.com/gauteh/astroid/blob/master/test/test_generic.cc) may serve as a starting point. Remember to add the test to [test/.gitignore](https://github.com/gauteh/astroid/blob/master/test/.gitignore) and [test/SConscript](https://github.com/gauteh/astroid/blob/master/test/SConscript).
+We use the [Boost Test](http://www.boost.org/doc/libs/1_57_0/libs/test/doc/html/index.html) suite, refer to the [test/](https://github.com/astroidmail/astroid/tree/master/test) directory for how to set up a test. The [test_generic](https://github.com/astroidmail/astroid/blob/master/test/test_generic.cc) may serve as a starting point. Remember to add the test to [test/.gitignore](https://github.com/astroidmail/astroid/blob/master/test/.gitignore) and [meson.build](https://github.com/astroidmail/astroid/blob/master/meson.build).
 
 ## Code completion in Vim using [YouCompleteMe](https://github.com/Valloric/YouCompleteMe)
 
-[@ff2000](https://github.com/ff2000) set up YouCompletMe completion for astroid in vim as in issue [#14](https://github.com/gauteh/astroid/issues/14). We now include a default [.ycm_extra_conf.py](https://github.com/gauteh/astroid/blob/master/.ycm_extra_conf.py) created as described in issue [#14](https://github.com/gauteh/astroid/issues/14) and with the standard compile flags for on Arch Linux. To set up a `compile_commands.json` file one option is to use [bear](https://github.com/rizsotto/Bear) and to specify the current directory as the path to this file.
-
-1. Install [YouCompleteMe](https://github.com/Valloric/YouCompleteMe)
-1. Install [bear](https://github.com/rizsotto/Bear)
-1. Make a `compile_commands.json` file by running: `devel/make_compile_commands.sh` in the source root.
+1. `meson build # makes compile_commands.json`
+1. `ln -s build/compile_commands.json . # symlink to source root`
 
 ## How to test a pull request
 
@@ -42,22 +39,30 @@ usually you are on the `master` branch. But if you want to check out `feature1` 
 ```sh
 $ git checkout feature1
 $ git pull # maybe add --force
-$ scons # re-build
-$ scons test
+$ meson build # if you already have a build dir, this step is not necessary
+$ cd build
+$ ninja # will re-configure if necessary
+$ ninja test # will run tests
+$ cd ..
+$ build/astroid --no # run the just built astroid bin without automatic polling
 ```
 
 whenever you have done a new pull, recompile with:
 ```sh
-$ scons
-$ scons test
+$ meson build # if you do not already have a build dir
+$ cd build
+$ ninja
 ```
+
+or just `$ ninja -C build`.
+
 
 to go back to the master branch (or _update_ the master branch) do:
 ```sh
 $ git checkout master
 $ git pull # make sure it's up-to-date
-$ scons # recompile master branch
-$ scons test
+$ ninja -C build # recompile master branch
+$ ninja -C build test
 ```
 
 Always make sure that tests pass before submitting a pull-request.
