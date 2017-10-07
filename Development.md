@@ -7,13 +7,14 @@
 
 [[Compile|Compiling-and-Installing]] without the `--release` option to enable debugging:
 ```sh
-$ scons # (not using --release)
+$ meson build # (not using -Dbuildtype=release)
+$ ninja -C build
 ```
 
 Then run astroid using `gdb` (here without starting the automatic polling):
 
 ```sh
-$ gdb --args ./astroid --no-auto-poll
+$ gdb --args build/astroid --no-auto-poll
 ```
 
 after a crash, type e.g. `bt` at the `gdb` prompt to get a backtrace.
