@@ -139,3 +139,7 @@ Please also note that this hook now only works in Thread_View. However, you can 
 > Arguments: two
 > - **thread-id** - currently selected thread
 > - **mid** - currently selected message (message-id)
+
+> Hook return exit value:
+> - **0 (true)** - an **emit_thread_updated** and **emit_message_updated** signal is emitted, causing the thread to be updated in all views.
+> - **!0 (false)** - no action
