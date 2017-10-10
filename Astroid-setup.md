@@ -44,7 +44,7 @@ Some self-explanatory variables that you probably want to configure are (where `
 
 you can copy this and use an unique identifier (`exampleaccount`) to add several accounts. Use the example generated using `astroid --new-config` as the most up-to-date template.
 
-> Check the [[configuration reference|Config#accounts]] for a full list of options with their documentation.
+> Check the [[configuration reference|Configuration-Reference#accounts]] for a full list of options with their documentation.
 
 ## How to send email
 
