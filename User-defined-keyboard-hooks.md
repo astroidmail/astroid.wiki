@@ -1,6 +1,7 @@
 You can configure your own shell-scripts to be run on key-presses
 
-> [Reference of available hooks available below](#reference-of-run-hooks-and-arguments)
+* [Reference of available hooks available below](#reference-of-run-hooks-and-arguments)
+* [Index of existing and example hooks](Index-of-Hooks)
 
 The run-hooks are configured through the keybindings file, the most rudimentary example which allows you to safely get the hang of it is to add a line like:
 
