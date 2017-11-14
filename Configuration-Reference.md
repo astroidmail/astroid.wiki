@@ -448,7 +448,7 @@ Which encoding does the editor use.
     Type    : string
 	Default : "marked"
 
-Markdown processor used to generate HTML MIME parts. By default set to [marked](https://github.com/chjj/marked). The processor must accept markdown text on stdin and output HTML on stdout. A separate [signature file](#account.signature_file_markdown) is used for the markdown part.
+Markdown processor used to generate HTML MIME parts. By default set to [marked](https://github.com/chjj/marked). The processor must accept markdown text on stdin and output HTML on stdout. A separate [signature file](Configuration-Reference#accountsaccountnamesignature_file_markdown) is used for the markdown part.
 
 ## editor.attachment_directory
 
