@@ -442,6 +442,14 @@ just the file argument is passed through to the `editor.cmd` option.
 	Default : "utf-8"
 
 Which encoding does the editor use. 
+
+## editor.markdown_processor
+
+    Type    : string
+	Default : "marked"
+
+Markdown processor used to generate HTML MIME parts. By default set to [marked](https://github.com/chjj/marked). The processor must accept markdown text on stdin and output HTML on stdout. A separate [signature file)(#account.signature_file_markdown) is used for the markdown part.
+
 ## editor.attachment_directory
 
     Type    : directory-path
