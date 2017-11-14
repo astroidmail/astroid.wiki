@@ -448,7 +448,7 @@ Which encoding does the editor use.
     Type    : string
 	Default : "marked"
 
-Markdown processor used to generate HTML MIME parts. By default set to [marked](https://github.com/chjj/marked). The processor must accept markdown text on stdin and output HTML on stdout. A separate [signature file)(#account.signature_file_markdown) is used for the markdown part.
+Markdown processor used to generate HTML MIME parts. By default set to [marked](https://github.com/chjj/marked). The processor must accept markdown text on stdin and output HTML on stdout. A separate [signature file](#account.signature_file_markdown) is used for the markdown part.
 
 ## editor.attachment_directory
 
@@ -728,6 +728,16 @@ draft messages back to an IMAP server for example.
 
 The location of the file which holds the message signature associated
 with this account.
+
+## accounts.[accountname].signature_file_markdown
+
+    Type    : file-path
+	Default : ""
+
+The location of the file which holds the _mardown_ version of the message signature associated
+with this account. If no markdown signature file is specified, the HTML part will will not have a signature unless it is attached. Only `signature_file` will have effect if `signature_attach` is `true`.
+
+
 ## accounts.[accountname].signature_default_on
 
 	Type    : boolean
