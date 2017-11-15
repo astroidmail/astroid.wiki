@@ -1,8 +1,8 @@
 ## Steps for making a new release
 
 1. Make sure all stable PRs scheduled for the release are merged
-1. __Bump version in meson.build__
-1. meson release -Dbuildtype=release
+1. __Bump version in CMakeLists.txt__
+1. cmake release -D...
 1. cd release && ninja test
 1. date the release in History.txt and make a release commit "Relase X.Y"
 1. git tag -s vX.Y # include changes in comment
