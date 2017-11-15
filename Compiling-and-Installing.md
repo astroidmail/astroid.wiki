@@ -1,5 +1,5 @@
-_astroid_ uses [meson](http://mesonbuild.com/) for building, also you might need [git](http://git-scm.com) for the build
-process to work properly. Both should be available in most distributions.
+_astroid_ uses [cmake](https://cmake.org/) for building, also you might need [git](http://git-scm.com) for the build
+process to work properly. Both should be available in most distributions. We recommend using the [ninja](https://ninja-build.org/) backend over make, but you can chose.
 
 A fairly recent version of [GTK+](http://www.gtk.org/) and [glib](https://developer.gnome.org/glib/) with their
 [C++ bindings](http://www.gtkmm.org/en/) are also required, along with
@@ -9,7 +9,7 @@ A fairly recent version of [GTK+](http://www.gtk.org/) and [glib](https://develo
 ### compiling
 
 ```
-$ meson build
+$ cmake -H. -Bbuild -GNinja # to use the ninja backend
 $ cd build && ninja
 ```
 
@@ -23,8 +23,8 @@ $ cd build && ninja test
 
 Configure with a prefix and install:
 ```
-$ meson --prefix=/usr build
-$ cd build && ninja && ninja install
+$ cmake -H. -Bbuild -GNinja -DCMAKE_INSTALL_PREFIX=/usr
+$ cmake --build build --target install
 ```
 
 this will install the `astroid` binary into `/usr/bin/` and data files into `/usr/share/astroid/`. You can use `$DESTDIR` to specify an install root.
