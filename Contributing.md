@@ -19,11 +19,11 @@ Please follow the [[Style]] as well as the general conventions in the source cod
 
 ## Tests
 
-We use the [Boost Test](http://www.boost.org/doc/libs/1_57_0/libs/test/doc/html/index.html) suite, refer to the [test/](https://github.com/astroidmail/astroid/tree/master/test) directory for how to set up a test. The [test_generic](https://github.com/astroidmail/astroid/blob/master/test/test_generic.cc) may serve as a starting point. Remember to add the test to [test/.gitignore](https://github.com/astroidmail/astroid/blob/master/test/.gitignore) and [meson.build](https://github.com/astroidmail/astroid/blob/master/meson.build).
+We use the [Boost Test](http://www.boost.org/doc/libs/1_57_0/libs/test/doc/html/index.html) suite, refer to the [test/](https://github.com/astroidmail/astroid/tree/master/test) directory for how to set up a test. The [test_generic](https://github.com/astroidmail/astroid/blob/master/test/test_generic.cc) may serve as a starting point. Remember to add the test to [test/.gitignore](https://github.com/astroidmail/astroid/blob/master/test/.gitignore) and [tests/CMakeLists.txt](https://github.com/astroidmail/astroid/blob/master/tests/CMakeLists.txt).
 
 ## Code completion in Vim using [YouCompleteMe](https://github.com/Valloric/YouCompleteMe)
 
-1. `meson build # makes compile_commands.json`
+1. `cmake -H. -Bbuild -GNinja # makes compile_commands.json`
 1. `ln -s build/compile_commands.json . # symlink to source root`
 
 ## How to test a pull request
@@ -39,7 +39,7 @@ usually you are on the `master` branch. But if you want to check out `feature1` 
 ```sh
 $ git checkout feature1
 $ git pull # maybe add --force
-$ meson build # if you already have a build dir, this step is not necessary
+$ cmake -H. -Bbuild -GNinja # if you already have a build dir, this step is not necessary
 $ cd build
 $ ninja # will re-configure if necessary
 $ ninja test # will run tests
@@ -49,7 +49,7 @@ $ build/astroid --no # run the just built astroid bin without automatic polling
 
 whenever you have done a new pull, recompile with:
 ```sh
-$ meson build # if you do not already have a build dir
+$ cmake -H. -Bbuild -GNinja # if you do not already have a build dir
 $ cd build
 $ ninja
 ```
