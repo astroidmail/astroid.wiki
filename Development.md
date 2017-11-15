@@ -5,9 +5,9 @@
 
 ## Debugging using `gdb`
 
-[[Compile|Compiling-and-Installing]] without the `--release` option to enable debugging:
+[[Compile|Compiling-and-Installing]] without the `release` option to enable debugging:
 ```sh
-$ meson build # (not using -Dbuildtype=release)
+$ cmake -H. -Bbuild -GNinja # (not using release option)
 $ ninja -C build
 ```
 
@@ -21,9 +21,9 @@ after a crash, type e.g. `bt` at the `gdb` prompt to get a backtrace.
 
 ## Profiling using `gprof`
 
-Compile with the `--profiler` option:
+Compile with the `profiling` option:
 ```sh
-$ scons --profiler
+$ cmake -DENABLE_PROFILING=ON
 ```
 
 To profile, run `astroid`:
