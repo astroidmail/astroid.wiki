@@ -540,8 +540,10 @@ There is a section on why these two options can be useful in [Customizing-editor
 Another header that is put into mail messages is the "User-Agent"
 header which gives receivers some information about which program was
 used to assemble the message. The contents of this head can be
-specified here. If you specify default something like this will be
-sent:
+specified here. When set to the empty string, the "User-Agent"
+header will be omitted from outgoing messages.
+
+If you specify `default`, something like this will be sent:
 
 `astroid/v0.9.1-47-g44fddc99 (https://github.com/astroidmail/astroid)`
 
