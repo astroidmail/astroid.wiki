@@ -792,6 +792,14 @@ which astroid repeats this. Polling means that a script `poll.sh` in
 the config directory is executed, so you will have to specify there
 what is needed in your situation.
 
+## poll.always_full_refresh
+
+    Type    : bool
+    Default : false
+
+Will cause all thread-indexes to always be completely refreshed. Useful for [detecting deleted threads](https://github.com/astroidmail/astroid/issues/452). Will be slow. Default behavior only updates changed threads and messages, but does not delete threads that have been completely deleted.
+
+
 ## attachment.external_open_cmd
 
     Type    : string
