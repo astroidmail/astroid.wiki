@@ -18,3 +18,7 @@ $ astroid --help
   --refresh arg         refresh threads changed since lastmod
   --disable-plugins     disable plugins
 ```
+
+## Polling and refreshing
+
+`--refresh 0` will cause all thread-indexes to be completely refreshed.
