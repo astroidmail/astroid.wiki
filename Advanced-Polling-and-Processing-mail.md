@@ -157,6 +157,8 @@ revision=$(notmuch count --lastmod | cut -f3) # store database revision from bef
 astroid --refresh $revision # update anything that changed since revision
 ```
 
+If you do `astroid --refresh 0` all thread-indexes will be completely refreshed.
+
 # Fast GMail syncing
 
 For a fast, and direct, synchronization between [GMail](http://gmail.com/) and `notmuch` [gmailieer](https://github.com/gauteh/gmailieer) is probably the most straightforward and fast option. It uses the GMail API to directly sync messages and labels with notmuch tags.
