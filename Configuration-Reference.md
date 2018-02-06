@@ -559,6 +559,13 @@ before actually doing so. This gives you a chance to cancel it if
 needed.
 If you specify `0` then the message will be sent immediately
 
+## mail.format_flowed
+
+    Type    : bool
+    Default : true
+	
+[`format=flowed`](https://www.ietf.org/rfc/rfc2646.txt) will be added to the `Content-Type` header. This indicates that the message content can be re-flowed by the receiver or when quoting the message. The editor you are using should be configured accordingly - otherwise the behavior can result in somewhat weird formatting on the receiver end[0](https://github.com/astroidmail/astroid/issues/446)[1](https://blog.fastmail.com/2016/12/17/format-flowed/).
+
 # Crypto
 Astroid has some support for cryptographically signing and/or
 encrypting your messages. Note that this is different from a mail
