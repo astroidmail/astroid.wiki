@@ -31,7 +31,7 @@ this will install the `astroid` binary into `/usr/bin/` and data files into `/us
 
 No automatic way of uninstalling is provided with the build system (use your package manager for that). However, here are two solutions:
 
-* Remove the files listed in `install_manifest.txt` after an install.
+* Remove the files listed in [`install_manifest.txt`](https://stackoverflow.com/questions/41471620/cmake-support-make-uninstall) after an install.
 * Use [`GNU Stow`](https://www.gnu.org/software/stow/):
 
 ##### Install
