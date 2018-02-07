@@ -29,6 +29,29 @@ $ sudo cmake --build build --target install
 
 this will install the `astroid` binary into `/usr/bin/` and data files into `/usr/share/astroid/`. You can use `$DESTDIR` to specify an install root.
 
+No automatic way of uninstalling is provided with the build system (use your package manager for that). However, here are two solutions:
+
+* Remove the files listed in `install_manifest.txt` after an install.
+* Use [`GNU Stow`](https://www.gnu.org/software/stow/):
+
+##### Install
+```sh
+$ git clone https://github.com/astroidmail/astroid.git
+$ cd astroid
+$ cmake -H. -Bbuild -GNinja -DCMAKE_INSTALL_PREFIX=/usr/local/stow/astroid
+$ cmake --build build 
+$ sudo ninja -C build install
+$ cd /usr/local/stow
+$ sudo stow astroid
+```
+
+##### Uninstall
+```sh
+$ cd /usr/local/stow
+$ sudo stow -D astroid
+$ sudo rm -fr astroid
+```
+
 
 ### Distribution specific information
 
@@ -37,6 +60,3 @@ this will install the `astroid` binary into `/usr/bin/` and data files into `/us
 * [[Debian]]
 * [[Fedora]]
 * [[NixOS]]
-
-### Particular dependencies (incomplete list)
-- GTK+ >= 3.10
