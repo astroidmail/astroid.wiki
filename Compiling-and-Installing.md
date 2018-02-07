@@ -24,6 +24,7 @@ $ cd build && ninja test
 Configure with a prefix and install:
 ```
 $ cmake -H. -Bbuild -GNinja -DCMAKE_INSTALL_PREFIX=/usr
+$ cmake --build build 
 $ sudo cmake --build build --target install
 ```
 
