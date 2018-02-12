@@ -35,6 +35,7 @@
   +  [[Customizing editor]]
   +  [[Address completion]]
   +  [[Missing Attachment Reminder]]
+  +  [[Attaching multiple mails to a new message]]
 * [[Signing, Encrypting and Decrypting]]
 * [[Working with patches in Astroid]]
 
