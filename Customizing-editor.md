@@ -85,7 +85,7 @@ or
 ### VimR
 
 ```json
-        "cmd": "vimr --wait --nvim -c 'set ft=mail' -c '+set fileencoding=utf-8' -c '+set ff=unix' -c '+set enc=utf-8' %1",
+        "cmd": "vimr --wait --nvim -c 'set ft=mail' -c 'set fileencoding=utf-8' -c 'set ff=unix' -c 'set enc=utf-8' %1",
         "external_editor": "true",
   ```
 
