@@ -114,7 +114,16 @@ To ensure that all hints are displayed, set this to `-1`.
 [comment]: # TODO: make inventory of hints and table them up here, grouped by level
 
 
+# Terminal
 
+## terminal.font_description
+
+    Type: string
+    Default: default
+
+Set font of embedded terminal. Values are parsed using [Pango and should conform to that format](https://developer.gnome.org/pango/stable/pango-Fonts.html#pango-font-description-from-string). 
+
+`default` or empty uses default monospace font (same as thread-index).
 
 # Thread index options
 When astroid opens, you typically see a list of threads first; the
