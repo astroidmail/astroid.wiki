@@ -125,6 +125,13 @@ Set font of embedded terminal. Values are parsed using [Pango and should conform
 
 `default` or empty uses default monospace font (same as thread-index).
 
+## terminal.height
+
+    Type: integer
+    Default: 10
+
+Sets the height of the embedded terminal.
+
 # Thread index options
 When astroid opens, you typically see a list of threads first; the
 thread-index. The options in this section are applicable to these
