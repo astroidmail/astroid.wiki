@@ -575,6 +575,14 @@ before actually doing so. This gives you a chance to cancel it if
 needed.
 If you specify `0` then the message will be sent immediately
 
+## mail.close_on_success
+
+	Type    : bool
+	Default : false
+
+The mail composition page will automatically be closed after the
+message has been successfully sent if this is set tot True.
+
 ## mail.format_flowed
 
     Type    : bool
