@@ -586,9 +586,20 @@ message has been successfully sent if this is set tot True.
 ## mail.format_flowed
 
     Type    : bool
-    Default : true
+    Default : false
 	
-[`format=flowed`](https://www.ietf.org/rfc/rfc2646.txt) will be added to the `Content-Type` header. This indicates that the message content can be re-flowed by the receiver or when quoting the message. The editor you are using should be configured accordingly - otherwise the behavior can result in somewhat weird formatting on the receiver end[0](https://github.com/astroidmail/astroid/issues/446)[1](https://blog.fastmail.com/2016/12/17/format-flowed/).
+[`format=flowed`](https://www.ietf.org/rfc/rfc2646.txt) will be added to the `Content-Type` header. This indicates that the message content can be re-flowed by the receiver or when quoting the message. The editor you are using should be configured accordingly - otherwise the behavior can result in somewhat weird formatting on the receiver end ([#446](https://github.com/astroidmail/astroid/issues/446),[f=f](https://blog.fastmail.com/2016/12/17/format-flowed/)).
+
+For Vim you could use something like this if you set `format=flowed`:
+```viml
+ " format=flowed 
+au FileType mail setlocal tw=72 
+au FileType mail setlocal fo+=q 
+au FileType mail setlocal comments+=nb:>
+
+" Rewrap paragraph using <S-q>
+map <silent> <S-q> {gq}<Bar>:echo "Rewrapped paragraph"<CR>
+```
 
 # Crypto
 Astroid has some support for cryptographically signing and/or
