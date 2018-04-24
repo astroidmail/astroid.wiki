@@ -1,10 +1,1 @@
-Using [homebrew](brew.sh):
-
-install:
-- scons
-- gtkmm3
-- gmime
-- webkitgtk
-- notmuch
-- boost
-- libsass
+To install using [Homebrew](https://brew.sh/), see https://github.com/astroidmail/homebrew-astroid.
