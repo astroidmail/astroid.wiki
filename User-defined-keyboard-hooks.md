@@ -7,10 +7,12 @@ The run-hooks are configured through the keybindings file, the most rudimentary 
 
 ~/.config/astroid/keybindings:
 ```
-thread_index.run(echo %1)=w
+thread_index.run(echo %1, echo undo %1)=w
 ```
 
-if you press `w` in the Thread Index the command `echo %1` will be run with `%1` replaced with the `thread`-id from the _currently_ selected thread. With a command `echo %2`, `%2` is replaced with the `message`-id from the _currently_ selected email.
+if you press `w` in the Thread Index the command `echo %1` will be run with `%1` replaced with the `thread`-id from the _currently_ selected thread. With a command `echo %2`, `%2` is replaced with the `message`-id from the _currently_ selected email. 
+
+The second field after `,` is the undo command. This command will be run if you press `u` (undo) after having run the hook. An undo field **not** required, and is equivalent to specifying an empty undo field. If you need to include a `,` in your command, escape it with `\,`. You cannot start a hook with `,` (empty command). You cannot have more than one `,`.
 
 Hooks also work in the Thread View (e.g. `thread_view.run(echo %1)=w`).
 
@@ -40,11 +42,11 @@ fi
 then create a keybinding in:
 ~/.config/astroid/keybindings:
 ```sh
-# toggle queue
-thread_index.run(hooks::toggle queue %1)=w
+# toggle queue (this command is its own inverse)
+thread_index.run(hooks::toggle queue %1, hooks::toggle queue %1)=w
 
-# toggle todo
-thread_index.run(hooks::toggle todo %1)=M-t
+# toggle todo (this command is its own inverse)
+thread_index.run(hooks::toggle todo %1, hooks::toggle queue %1)=M-t
 ```
 
 you can add several lines for different tags. A successful exit status (0) will trigger a refresh of the thread in astroid ensuring it is updated in all thread indexes. The command is passed to: [`Glib::spawn_command_line_sync`](https://developer.gnome.org/glibmm/stable/group__Spawn.html#ga75961831b4dd3979bb8ab508ee3b3de7). The argument (`thread`-id) is substituted into the string with [`ustring::compose()`](https://developer.gnome.org/glibmm/stable/classGlib_1_1ustring.html#a18e1242bc0ad8a961a28fb2198392258). 
@@ -75,11 +77,11 @@ fi
 then create a keybinding in:
 ~/.config/astroid/keybindings:
 ```sh
-# toggle queue
-thread_view.run(hooks::togglemail queue %2)=w
+# toggle queue (this command is its own inverse)
+thread_view.run(hooks::togglemail queue %2, hooks::togglemail queue %2)=w
 
-# toggle todo
-thread_view.run(hooks::togglemail todo %2)=M-t
+# toggle todo (this command is its own inverse)
+thread_view.run(hooks::togglemail todo %2, hooks::togglemail todo %2)=M-t
 ```
 
 ### Example: un-spam a single mail
@@ -117,6 +119,8 @@ then create a keybinding in:
 thread_view.run(hooks::unspam %2)=w
 ```
 
+> **Note: We have not provided an undo command here, but it should essentially add the spam tag and move it to the spam folder.**
+
 Please note that we've used `%2` as first argument here. This is replaced by the selected message's Message-ID.
 Please also note that this hook now only works in Thread_View. However, you can extend the keybinding to also work in Thread_Index.
 
@@ -124,7 +128,7 @@ Please also note that this hook now only works in Thread_View. However, you can 
 
 #### Thread Index
 
-> **thread_index.run (cmd %1)=keyspec**
+> **thread_index.run (cmd %1, undocmd %1)=keyspec**
 >
 > Arguments: one
 > - **thread-id** - currently selected thread
@@ -135,7 +139,7 @@ Please also note that this hook now only works in Thread_View. However, you can 
 
 #### Thread View
 
-> **thread_view.run (cmd %1 %2)=keyspec**
+> **thread_view.run (cmd %1 %2, undocmd %1 %2)=keyspec**
 >
 > Arguments: two
 > - **thread-id** - currently selected thread
