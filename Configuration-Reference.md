@@ -639,13 +639,6 @@ See the gnupg documentation for the details.
 
 This option allows you to turn off both encryption and decryption of GPG encrypted messages. This can be used to ensure against attacks like [EFAIL](https://efail.de/) (although [we do not think](https://github.com/astroidmail/astroid/issues/499) that Astroid is vulnerable to the exploit).
 
-## crypto.gpg.auto_key_retrieve
-
-    Type    : boolean
-	Default : false
-	
-This option determines if unknown keys are retrieved by astroid automatically.
-
 # Saved searches
 As an interface to `notmuch` handling searches is a very common option
 in astroid. These are the options related to saving those searches for
