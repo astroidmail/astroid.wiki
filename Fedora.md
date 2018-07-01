@@ -12,5 +12,5 @@ dnf install scons notmuch-devel boost-devel glibmm24-devel webkitgtk-devel webki
 ### webkit2 version (see webkit2 branch, work in progress, not released)
 
 ```bash
-dnf install scons notmuch-devel boost-devel glibmm24-devel webkitgtk4-devel libsass-devel gmime-devel gtkmm30-devel gobject-introspection-devel libpeas-devel gcc-c++
+dnf install scons notmuch-devel boost-devel glibmm24-devel webkitgtk4-devel libsass-devel gmime30-devel gtkmm30-devel gobject-introspection-devel libpeas-devel gcc-c++ protobuf-devel
 ```
