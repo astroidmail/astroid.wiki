@@ -1,4 +1,4 @@
-## Thread view
+## Thread view and message parts
 
 > The thread-view is using Webkit to render the messages, the style and layout can be customized by editing the HTML and SCSS files.
 
@@ -6,15 +6,15 @@ You can copy the standard HTML and SCSS file from the [ui/ directory](https://gi
 
 > SCSS works much like CSS, but it is preprocessed at startup using [libsass](http://sass-lang.com/libsass).
 
-You can change `font-size`, `font-family` and some other variables for the whole style by just setting the SCSS variables at the top of [thread-view.scss](https://github.com/astroidmail/astroid/blob/master/ui/thread-view.scss).
+You can change `font-size`, `font-family` and some other variables for the whole style by just setting the SCSS variables at the top of [thread-view.scss](https://github.com/astroidmail/astroid/blob/master/ui/thread-view.scss) and [part.scss](https://github.com/astroidmail/astroid/blob/master/ui/part.scss).
 
 ##### Only change variable settings - and use the rest of the default styles
-If you only want to change the standard variables, but still use the default theme and _follow_ any updates made upstream, create a `~/.config/astroid/ui/thread-view.scss` file, set the variables, and then include the standard file:
+If you only want to change the standard variables, but still use the default theme and _follow_ any updates made upstream, create a `~/.config/astroid/ui/thread-view.scss` and/or `~/.config/astroid/ui/part.scss` file, set the variables, and then include the standard file:
 
 > Remember to keep the version line at the top intact!
 
 ```css
-/* ui-version: 3 (do not change when modifying theme for yourself) */
+/* ui-version: 5 (do not change when modifying theme for yourself) */
 /* Variables */
 /* Background colors associated with received emails: */
 $recv-normal: #ffffff;
@@ -35,6 +35,8 @@ $focused-solid: #4a90d9;
 
 @import '/path/to/upstream/astroid/ui/thread-view.scss';
 ```
+
+The same is possible for part.scss which defines the look of the messages' body parts.
 
 ## Thread index
 
