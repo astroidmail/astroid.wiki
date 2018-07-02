@@ -36,7 +36,9 @@ $focused-solid: #4a90d9;
 @import '/path/to/upstream/astroid/ui/thread-view.scss';
 ```
 
-The same is possible for part.scss which defines the look of the messages' body parts.
+The same is possible for `part.scss` which defines the look of the messages' body parts.
+
+As upstream sources you can either use the git clone directory if you compiled manually, or `/usr/share/astroid/ui` if you installed it with root permissions, e.g. via your package manager.
 
 ## Thread index
 
