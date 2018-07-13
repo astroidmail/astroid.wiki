@@ -401,6 +401,11 @@ In the thread view messages have two states, they are either collapsed
 toggle makes messages that are `flagged` (i.e. have that tag) be
 expanded by default.
 
+## Undocumented
+* thread_view.preferred_type: either plain (default) or html.
+* thread_view.preferred_html_only: bool, (default: false), show html part if there are no other preferred parts. (requries thread_view.open_html_part_external == false).
+* thread_view.allow_remote_when_encrypted, bool (default: false) allow remote images when any one message is encrypted (#499)
+
 # General 
 General options, surprisingly all about how time and dates should be
 displayed on the screen.
@@ -432,6 +437,26 @@ used to display the date of the message.
 
 If messages are from __different__ year than the current date, this
 format is used to display the date of the message.
+
+## log.stdout
+
+   Type: bool
+   Default: true
+
+Log to stdout.
+
+## log.syslog
+
+   Type: bool
+   Default: false
+
+Log to syslog.
+
+## log.level
+
+   Type: string
+   Default: `debug` (Debug build), `info` (Release build)
+   Possible values: trace, debug, info, warning, error, fatal
 
 # Editor
 Options related to editing and composing messages.
