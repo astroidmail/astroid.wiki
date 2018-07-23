@@ -50,6 +50,12 @@ types. Possible types:
 [comment]: # detail value restrictions of the types
 
 # Astroid
+
+## Undocumented options
+* `log.level`
+* `log.syslog`
+* `log.stdout`
+
 ## astroid.config.version
 
     Type    : integer
