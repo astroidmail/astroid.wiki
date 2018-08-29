@@ -84,10 +84,11 @@ configured.
 
 This should point to your [notmuch](http://notmuchmail.org/)
 configuration file path. Astroid reads some settings from your notmuch
-configuration and uses them. This setting is typically automatically
+configuration and uses them. If the path starts with a tilde it will be expanded to the current user's home directory. This setting is typically automatically
 configured when you first start using astroid (see:
-[Astroid-setup](Astroid-setup))
+[Astroid-setup](Astroid-setup)).
 
+If the `NOTMUCH_CONFIG` environment variable is set, it will be honored over this configuration option.
 
 ### Example
 
