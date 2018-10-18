@@ -12,6 +12,10 @@ The environment variable `ASTROID_CONFIG` will be set by astroid, it points to t
 
 `string mid = generate_mid ()`
 
+`GStream *mail = process(const char* fileName)`
+
+Allows to perform arbitrary preprocessing operations on an email message before it is passed to Astroid.
+
 ## ThreadViewActivatable
 
 ##### Objects
