@@ -557,7 +557,7 @@ Should messages be forwarded `inline` or `attachment`.
     Type    : list
 	Default : sent
 
-Astroid assigns these tags to messages it sends.
+Astroid assigns these tags to messages it sends. The special value `*` assigns all the tags that the message being replied to has. You can filter tags by prefixing them with `-`. For example, `sent,*,-attachment` applies the tag `sent` and all tags the message being replied to has except `attachment`.
 
 ## mail.message_id_fqdn
 
@@ -786,6 +786,8 @@ Maildir specific thing.
 
     Type    : list
 	Default : sent
+
+The special value `*` assigns all the tags that the message being replied to has. You can filter tags by prefixing them with `-`. For example, `foo,*,-attachment` applies the tag `foo` and all tags the message being replied to has except `attachment`.
 	
 ## accounts.[accountname].save_drafts_to
 
