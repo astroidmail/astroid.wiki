@@ -14,7 +14,7 @@ The environment variable `ASTROID_CONFIG` will be set by astroid, it points to t
 
 `GStream *mail = process(const char* fileName)`
 
-Allows to perform arbitrary preprocessing operations on an email message before it is passed to Astroid.
+Allows to perform arbitrary preprocessing operations on an email message before it is passed to Astroid. Only messages which are displayed are processed, meaning that messages that are composed or attached are not processed. 
 
 ## ThreadViewActivatable
 
