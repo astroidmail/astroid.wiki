@@ -14,6 +14,7 @@
     + [[Debian]]
     + [[Fedora]]
     + [[NixOS]]
+    + [[Mac-OS-X]]
 * [[Polling]]
   + [[Advanced Polling and Processing mail]]
       * [[Desktop notification|Advanced Polling and Processing mail#desktop notification]]
