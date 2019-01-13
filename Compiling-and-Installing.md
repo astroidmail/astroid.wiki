@@ -63,3 +63,4 @@ $ sudo rm -fr astroid
 * [[Debian]]
 * [[Fedora]]
 * [[NixOS]]
+* [[Mac OS X]]
