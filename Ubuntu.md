@@ -11,6 +11,6 @@
 # Install needed prerequisites as packages
 
     sudo apt update
-    sudo apt-get install cmake git g++ libnotmuch-dev libglibmm-2.4-dev libgtkmm-3.0-dev libwebkit2gtk-4.0-dev libgmime-2.6-dev libsass-dev libpeas-dev libgirepository1.0-dev libboost-all-dev libgmime-3.0-dev libprotobuf-dev libvte-2.91-dev protobuf-compiler ronn
+    sudo apt-get install cmake git g++ libnotmuch-dev libglibmm-2.4-dev libgtkmm-3.0-dev libwebkit2gtk-4.0-dev libgmime-2.6-dev libsass-dev libpeas-dev libgirepository1.0-dev libboost-all-dev libgmime-3.0-dev libprotobuf-dev libvte-2.91-dev protobuf-compiler ruby-ronn #ronn
 
 Then follow the [README.md installation instructions](https://github.com/astroidmail/astroid#installation-and-usage).
