@@ -427,7 +427,7 @@ values:
                           show time
    2. "12h" : use a 12-hour notation
    3. "24h" : use a 24-hour notation
-   4. "year": not sure what this does.
+   4. "year": use the format described in general.time.same_year and general.time.diff_year.
    
 ## general.time.same_year
 
