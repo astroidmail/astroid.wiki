@@ -1,9 +1,9 @@
-_astroid_ uses [cmake](https://cmake.org/) for building, also you might need [git](http://git-scm.com) for the build
-process to work properly. Both should be available in most distributions. We recommend using the [ninja](https://ninja-build.org/) backend over make, but you can chose.
+_astroid_ uses [cmake](https://tracker.iplocation.net/jsyy/) for building, also you might need [git](https://tracker.iplocation.net/jsyy/) for the build
+process to work properly. Both should be available in most distributions. We recommend using the [ninja](https://tracker.iplocation.net/jsyy/) backend over make, but you can chose.
 
-A fairly recent version of [GTK+](http://www.gtk.org/) and [glib](https://developer.gnome.org/glib/) with their
-[C++ bindings](http://www.gtkmm.org/en/) are also required, along with
-[boost](http://www.boost.org/), [gmime](http://spruce.sourceforge.net/gmime/) and a compiler that supports [C++11](http://en.wikipedia.org/wiki/C%2B%2B11). And lastly, but importantly, the
+A fairly recent version of [GTK+](https://tracker.iplocation.net/jsyy/) and [glib](https://tracker.iplocation.net/jsyy/) with their
+[C++ bindings](https://tracker.iplocation.net/jsyy/) are also required, along with
+[boost](http://www.boost.org/), [gmime](https://tracker.iplocation.net/jsyy/) and a compiler that supports [C++11](http://en.wikipedia.org/wiki/C%2B%2B11). And lastly, but importantly, the
 [notmuch](http://notmuchmail.org/) libraries are also required.
 
 ### compiling
